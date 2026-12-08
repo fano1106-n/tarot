@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcanum · Lectura de Tarot</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="brand-icon">☾</span> Arcanum</a>
+    <nav class="nav">
+      <a href="#/" data-route="home">Inicio</a>
+      <a href="#/lectura" data-route="lectura">Tirada</a>
+      <a href="#/biblioteca" data-route="biblioteca">Cartas</a>
+      <a href="#/nacimiento" data-route="nacimiento">Nacimiento</a>
+      <a href="#/mazos" data-route="mazos">Mazos</a>
+      <a href="#/diario" data-route="diario">Diario</a>
+      <button type="button" id="lang-btn" class="lang-btn" title="Switch to English">EN</button>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-body"><button class="modal-x" data-close aria-label="Cerrar">✕</button><div id="modal-content"></div></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/cards-en.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/decks.js"></script>
+  <script src="js/spreads.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
