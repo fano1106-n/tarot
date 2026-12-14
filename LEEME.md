@@ -15,6 +15,11 @@ Doble clic en **`Abrir Arcanum.bat`** (o abre `index.html` con Chrome o Edge).
   (p. ej. 23 + 7 + 1985 = 2015) y se suman los dígitos del total (2+0+1+5 = 8) hasta llegar a 22 o menos (22 = El Loco).
   Si sale un número de dos cifras se reduce otra vez: la primera es la carta de **personalidad** y la última la de **alma**
   (19 → 10 → 1 da tres cartas). También calcula la **carta del año** con el año que elijas.
+- **Tarokka**: la lectura de Madame Eva para D&D (*Curse of Strahd*). Tres cartas de la baraja común (40 cartas:
+  Espadas, Estrellas, Monedas y Glifos) y dos de la baraja alta (14), en cruz: Tomo de Strahd, Símbolo Sagrado de
+  Ravenkind, Espada Solar, aliado y lugar del enfrentamiento final. Se revelan una a una, se pueden fijar a mano
+  (herramientas del DM) y copiar como texto. La última lectura queda guardada. Las localizaciones concretas de cada
+  carta están en el libro de la aventura, que no se reproduce aquí.
 - **Mazos**: elige la ilustración y crea mazos propios.
 - **Diario**: lecturas guardadas con notas personales.
 

@@ -73,6 +73,7 @@ const routes = [
   [/^#\/biblioteca$/, renderLibrary],
   [/^#\/carta\/([\w]+)$/, renderCardDetail],
   [/^#\/nacimiento$/, renderBirthCard],
+  [/^#\/tarokka$/, () => renderTarokka()],
   [/^#\/mazos$/, renderDecks],
   [/^#\/mazos\/([\w-]+)$/, renderDeckEditor],
   [/^#\/diario$/, renderJournal],
@@ -87,7 +88,7 @@ function router() {
     const m = h.match(re);
     if (m) {
       const top = h.split("/")[1] || "home";
-      const map = { "": "home", lectura: "lectura", biblioteca: "biblioteca", carta: "biblioteca", nacimiento: "nacimiento", mazos: "mazos", diario: "diario" };
+      const map = { "": "home", lectura: "lectura", biblioteca: "biblioteca", carta: "biblioteca", nacimiento: "nacimiento", tarokka: "tarokka", mazos: "mazos", diario: "diario" };
       $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === (map[top] || "home")));
       app.innerHTML = "";
       app.className = "view-enter";
@@ -123,6 +124,7 @@ function renderHome() {
       <a class="tile" href="#/lectura"><span>🂠</span><h3>${L("Tiradas", "Spreads")}</h3><p>${L("Carta del día, sí o no, pasado-presente-futuro, amor y Cruz Celta.", "Card of the day, yes or no, past-present-future, love and Celtic Cross.")}</p></a>
       <a class="tile" href="#/biblioteca"><span>📖</span><h3>${L("Enciclopedia de cartas", "Card encyclopedia")}</h3><p>${L("Imagen y significados al derecho y al revés de cada arcano.", "Image and upright and reversed meanings of every arcanum.")}</p></a>
       <a class="tile" href="#/nacimiento"><span>✶</span><h3>${L("Carta de nacimiento", "Birth card")}</h3><p>${L("Calcula tus arcanos de personalidad y de alma a partir de tu fecha de nacimiento.", "Work out your personality and soul arcana from your date of birth.")}</p></a>
+      <a class="tile" href="#/tarokka"><span>☾</span><h3>Tarokka</h3><p>${L("La lectura de Madame Eva para D&D (Curse of Strahd) con las 54 cartas de la baraja vistani.", "Madame Eva's reading for D&D (Curse of Strahd) with all 54 cards of the Vistani deck.")}</p></a>
       <a class="tile" href="#/mazos"><span>🎴</span><h3>${L("Mazos e ilustraciones", "Decks and illustrations")}</h3><p>${L("Rider-Waite, Marsella Dodal, Marsella CBD y tus mazos propios.", "Rider-Waite, Marseille Dodal, Marseille CBD and your own decks.")}</p></a>
       <a class="tile" href="#/diario"><span>📜</span><h3>${L("Diario", "Journal")}</h3><p>${L("Guarda tus lecturas y añade notas para revisarlas más adelante.", "Save your readings and add notes to review them later.")}</p></a>
     </section>`;
@@ -428,7 +430,7 @@ function renderLibrary() {
       if (libState.filter === "major" && c.arcana !== "major") return false;
       if (libState.filter !== "all" && libState.filter !== "major" && c.suit !== libState.filter) return false;
       if (!q) return true;
-      const hay = [c.name, c.marseille, ...c.kwUp, ...c.kwRev].join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      const hay = [c.name, c.marseille, ...c.kwUp, ...c.kwRev].filter(Boolean).join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
       return hay.includes(q);
     });
     $("#grid").innerHTML = list.map((c) => `

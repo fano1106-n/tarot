@@ -15,7 +15,7 @@ function setLang(lang) {
 document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.lang = LANG;
   document.title = L("Arcanum · Lectura de Tarot", "Arcanum · Tarot Reading");
-  const nav = { home: ["Inicio", "Home"], lectura: ["Tirada", "Reading"], biblioteca: ["Cartas", "Cards"], nacimiento: ["Nacimiento", "Birth card"],mazos: ["Mazos", "Decks"], diario: ["Diario", "Journal"] };
+  const nav = { home: ["Inicio", "Home"], lectura: ["Tirada", "Reading"], biblioteca: ["Cartas", "Cards"], nacimiento: ["Nacimiento", "Birth card"], tarokka: ["Tarokka", "Tarokka"], mazos: ["Mazos", "Decks"], diario: ["Diario", "Journal"] };
   document.querySelectorAll(".nav a[data-route]").forEach((a) => { const t = nav[a.dataset.route]; if (t) a.textContent = L(...t); });
   const x = document.querySelector(".modal-x"); if (x) x.setAttribute("aria-label", L("Cerrar", "Close"));
   const btn = document.getElementById("lang-btn");
